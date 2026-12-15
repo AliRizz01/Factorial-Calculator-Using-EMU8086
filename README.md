@@ -1,73 +1,57 @@
-# Factorial Calculator in 8086 Assembly
+# Factorial Calculator (8086 Assembly)
 
-A text-mode factorial calculator written in 8086 assembly for **emu8086**.
-It shows every multiplication step as it happens and keeps a table of the
-five largest results.
+COAL Semester Project, Fall 2026
 
-Made for the **Computer Organization and Assembly Language (COAL)**
-semester project, Fall 2026.
+- **Course:** Computer Organization and Assembly Language (COAL)
+- **Instructor:** Ameena Saeed
+- **Group number:** 10
 
-## Features
+## About
 
-- Enter a number from **0 to 8** and see its factorial
-- **Step-by-step working** shown on screen with a small delay
-- **Input validation** with clear errors for negative numbers and numbers above 8
-- **Top 5 results table**, sorted from largest to smallest
-- Coloured text drawn directly into video memory
-- Backspace to correct typing, Q or Esc to quit
+An interactive factorial calculator for n = 0 to 8, written in 8086 assembly for emu8086. It writes directly to video memory (segment B800h), shows every multiplication step on screen, and keeps a bubble-sorted table of the five largest results.
 
-## Example
+The limit is 8 because a 16-bit register holds at most 65535. 8! = 40320 fits, but 9! = 362880 does not, so larger numbers show an "Out of bound" message. Negative numbers are rejected too.
 
-```
-n = 4
-WORKING
-1 x 1 = 1
-1 x 2 = 2
-2 x 3 = 6
-6 x 4 = 24
-Factorial is: 24
-```
+## Group members
+
+| Name | Enrollment number | GitHub |
+| --- | --- | --- |
+| M. Muneeb Anwar | 01-135241-037 | [@Muneeb-09](https://github.com/Muneeb-09) |
+| M. Ali Rizwan | 01-135241-008 | @username2 |
+| Mark Nasir | 01-135241-027 | @username3 |
 
 ## How to run
 
-1. Install [emu8086](https://emu8086-microprocessor-emulator.en.softonic.com/).
-2. Open `factorial.asm` in emu8086.
-3. Click **Emulate**, then **Run**.
+1. Open `FactorialCalculator_small.asm` in emu8086.
+2. Click **emulate**, then **run**.
+3. Click the emulator screen window, type a number from 0 to 8 and press **Enter**.
+4. Press any key to calculate another number, or **Q** / **Esc** to quit.
+
+## Features
+
+- Direct video memory output with colours (R1)
+- Variables, input buffer and result table in the data segment, using direct, register-indirect and indexed addressing (R2)
+- Signed jumps to reject negative input, unsigned jumps for digits and results (R3)
+- Main loop, nested delay loops and state jumps (R4)
+- Bubble sort of the top five results (R5)
+- Procedures with stack parameters and local variables: `PutChar`, `PrintNumber`, `PrintString`, `ClearCells`, `Factorial` (R6)
+- ASCII input and output conversion (R7)
+- Documented memory map with a worked physical address (R8)
+- Multiplication, division and shifts (R9)
 
 ## Controls
 
 | Key | Action |
-|---|---|
-| 0 to 9 | Type the number (up to 3 digits) |
-| `-` | Negative sign (shows an error message) |
+| --- | --- |
+| 0 to 9 | Type the number |
 | Backspace | Delete the last character |
 | Enter | Calculate |
-| Any key | Continue after a result |
+| Any key | Next round, after a result |
 | Q or Esc | Quit |
 
-## Why the limit is 8
+## Files
 
-9! = 362,880, which doesn't fit in 16 bits (maximum 65,535).
-8! = 40,320 is the largest factorial the 8086 can store in one register.
-
-## Concepts used
-
-- Procedures with parameters passed on the **stack**
-- Stack frames with **BP** and local variables
-- **Signed** comparisons (`jl`, `jg`) for input, **unsigned** (`jbe`, `jae`) for results
-- Direct writes to **video memory** (`B800h`)
-- BIOS and DOS interrupts (`int 10h`, `int 16h`, `int 21h`)
-- Register indirect and indexed addressing
-- Arrays and **bubble sort**
-- Loops with `loop`, and `mul` / `div` for digit conversion
-
-## Project structure
-
-```
-factorial.asm    Full source code
-README.md        This file
-```
-
-## Authors
-
-[Your name(s)]
+| File | Description |
+| --- | --- |
+| `FactorialCalculator_small.asm` | Commented source code |
+| `README.md` | This file |
